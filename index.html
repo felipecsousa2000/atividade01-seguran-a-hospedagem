@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Node.js</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .container {
+      background: #1e293b;
+      padding: 20px;
+      border-radius: 12px;
+      width: 600px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.5);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .question {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px;
+      border-radius: 6px;
+      border: none;
+      margin-top: 5px;
+    }
+
+    button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 15px;
+      background: #22c55e;
+      border: none;
+      color: #fff;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #16a34a;
+    }
+
+    .result {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+    }
+
+    .correct {
+      background: #14532d;
+    }
+
+    .wrong {
+      background: #7f1d1d;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Quiz Node.js</h1>
+
+  <div class="question">
+    1. Qual comando verifica a versão do Node.js?
+    <input id="q1">
+  </div>
+
+  <div class="question">
+    2. Comando para criar projeto automaticamente?
+    <input id="q2">
+  </div>
+
+  <div class="question">
+    3. Nome do arquivo do projeto?
+    <input id="q3">
+  </div>
+
+  <div class="question">
+    4. Instalar Express?
+    <input id="q4">
+  </div>
+
+  <div class="question">
+    5. Iniciar servidor na porta 3000?
+    <input id="q5">
+  </div>
+
+  <div class="question">
+    6. Dados da requisição?
+    <input id="q6">
+  </div>
+
+  <div class="question">
+    7. Resposta do servidor?
+    <input id="q7">
+  </div>
+
+  <div class="question">
+    8. Rota principal?
+    <input id="q8">
+  </div>
+
+  <div class="question">
+    9. Instalar Nodemon?
+    <input id="q9">
+  </div>
+
+  <button onclick="verificar()">Verificar Respostas</button>
+
+  <div id="resultado"></div>
+</div>
+
+<script>
+function verificar() {
+  const respostas = {
+    q1: "node --version",
+    q2: "npm init -y",
+    q3: "package.json",
+    q4: "npm i express",
+    q5: "app.listen(3000)",
+    q6: "req",
+    q7: "res",
+    q8: "/",
+    q9: "npm i nodemon"
+  };
+
+  let resultadoHTML = "";
+
+  for (let key in respostas) {
+    const user = document.getElementById(key).value.trim();
+    const correta = respostas[key];
+
+    if (user === correta) {
+      resultadoHTML += `<div class="result correct">${key.toUpperCase()}: Correto ✅</div>`;
+    } else {
+      resultadoHTML += `<div class="result wrong">${key.toUpperCase()}: Errado ❌</div>`;
+    }
+  }
+
+  document.getElementById("resultado").innerHTML = resultadoHTML;
+}
+</script>
+
+</body>
+</html>
